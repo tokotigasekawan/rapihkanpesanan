@@ -1,0 +1,35 @@
+{
+  "name": "aplikasi-perapihan-pesanan",
+  "version": "1.0.0",
+  "description": "Aplikasi web untuk merapihkan format pesanan online. Paste pesanan mentah → format rapi otomatis + cetak langsung.",
+  "main": "index.html",
+  "keywords": [
+    "pesanan",
+    "order",
+    "perapihan",
+    "format",
+    "cetak",
+    "print",
+    "online",
+    "toko",
+    "e-commerce"
+  ],
+  "author": "Toko Tiga Sekawan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/USERNAME/aplikasi-perapihan-pesanan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/USERNAME/aplikasi-perapihan-pesanan/issues"
+  },
+  "homepage": "https://github.com/USERNAME/aplikasi-perapihan-pesanan#readme",
+  "scripts": {
+    "start": "open index.html"
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "devDependencies": {},
+  "dependencies": {}
+}

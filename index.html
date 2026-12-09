@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Perapihan Pesanan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-with-logo">
+                <img src="logo.png" alt="Tiga Sekawan Logo" class="logo no-print">
+                <div class="header-text">
+                    <h1 class="no-print">Perapihan Pesanan Online</h1>
+                    <p class="subtitle">Toko Tiga Sekawan</p>
+                    <p class="no-print">Paste pesanan mentah, otomatis jadi rapi</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <h2>Masukkan Pesanan</h2>
+                <textarea 
+                    id="inputPesanan" 
+                    placeholder="Paste pesanan Anda di sini...&#10;Contoh:&#10;HALO TOKO TIGA SEKAWAN&#10;Nama: Toko Usaha&#10;...dst"
+                    rows="12"
+                ></textarea>
+                <div class="button-group">
+                    <button id="btnProses" class="btn btn-primary">Proses Pesanan</button>
+                    <button id="btnClear" class="btn btn-secondary">Bersihkan</button>
+                </div>
+            </div>
+
+            <div class="output-section" id="outputSection" style="display: none;">
+                <div class="output-header">
+                    <div class="header-title">
+                        <h2>Hasil Pesanan</h2>
+                    </div>
+                    <div class="printer-controls">
+                        <div class="printer-selector">
+                            <label for="printerSize">Ukuran Printer:</label>
+                            <select id="printerSize" class="printer-dropdown">
+                                <option value="58" selected>58 mm</option>
+                                <option value="80">80 mm</option>
+                                <option value="78">78 mm</option>
+                            </select>
+                        </div>
+                        <button id="btnCetak" class="btn btn-print">🖨️ Cetak</button>
+                    </div>
+                </div>
+                <div id="hasilPesanan" class="pesanan-box">
+                    <!-- Hasil akan muncul di sini -->
+                </div>
+                <div class="button-group">
+                    <button id="btnKembali" class="btn btn-secondary">Kembali Edit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
