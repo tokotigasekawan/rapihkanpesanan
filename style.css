@@ -195,7 +195,7 @@ textarea:focus {
     font-size: 12px;
     line-height: 1.5;
     color: var(--text-color);
-    max-height: 500px;
+    min-height: auto;
     overflow: visible;
     margin-bottom: 4px;
 }
