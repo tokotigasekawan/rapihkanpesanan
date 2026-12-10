@@ -175,27 +175,8 @@ function cetakPesanan() {
         return;
     }
 
-    const printStylesheet = document.querySelector('link[href="style.css"]').sheet;
-    const measurementStyle = document.createElement('style');
-    let height;
-
-    try {
-        // Ukur dengan aturan cetak yang sama, sebelum dialog cetak dibuka.
-        measurementStyle.textContent = Array.from(printStylesheet.cssRules)
-            .filter(rule => rule instanceof CSSMediaRule && rule.conditionText === 'print')
-            .map(rule => Array.from(rule.cssRules, printRule => printRule.cssText).join('\n'))
-            .join('\n') + `\nbody { width: ${size}mm !important; }`;
-        document.head.appendChild(measurementStyle);
-        height = Math.ceil((document.querySelector('.container').getBoundingClientRect().height + 4) * 25.4 / 96);
-    } catch (error) {
-        tampilkanError('Gagal menghitung panjang kertas: ' + error.message);
-        return;
-    } finally {
-        measurementStyle.remove();
-    }
-
     const pageStyle = document.createElement('style');
-    pageStyle.textContent = `@page { size: ${size}mm ${height}mm; margin: 0; }
+    pageStyle.textContent = `@page { margin: 0; }
         @media print { body { width: ${size}mm; } }`;
     document.head.appendChild(pageStyle);
     window.addEventListener('afterprint', () => pageStyle.remove(), { once: true });

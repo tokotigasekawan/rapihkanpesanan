@@ -84,7 +84,8 @@ JAVASCRIPT FUNCTIONS:
 
 PRINT PAGE SIZE CONFIGURATION:
    
-   Lebar mengikuti pilihan printer, dan tinggi dihitung dari isi pesanan.
+   Lebar mengikuti pilihan printer, dan tinggi mengikuti ukuran kertas
+   pada browser atau driver printer.
    Di dialog cetak, pilih skala 100%, tanpa margin dan tanpa header/footer.
    Jika kertas masih terlalu panjang, periksa ukuran kertas atau mode roll
    di driver printer; dukungan tinggi khusus bergantung pada browser dan driver.

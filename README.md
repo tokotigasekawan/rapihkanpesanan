@@ -23,11 +23,10 @@ Aplikasi web sederhana untuk merapihkan format pesanan online. Paste pesanan men
 6. Lihat hasilnya di sebelah kanan (preview otomatis update)
 7. Klik **"🖨️ Cetak"** untuk print ke thermal printer Anda
 
-Panjang halaman dihitung berdasarkan isi pesanan saat tombol **Cetak** ditekan.
-Di dialog cetak, pilih printer thermal, skala 100%, tanpa margin dan tanpa
-header/footer. Jika kertas masih terlalu panjang, periksa pengaturan ukuran
-kertas atau mode roll di driver printer: tidak semua browser dan driver
-mendukung tinggi halaman khusus.
+Panjang halaman mengikuti ukuran kertas yang dipilih pada browser atau driver
+printer. Di dialog cetak, pilih printer thermal, skala 100%, tanpa margin dan
+tanpa header/footer. Jika kertas masih terlalu panjang, periksa ukuran kertas
+atau mode roll di driver printer. Ukuran kertas khusus bergantung pada driver.
 
 ## 🖨️ Printer Support
 
