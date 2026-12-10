@@ -107,9 +107,6 @@ function perbaikiFormatPesanan(text) {
         }
     }
 
-    // Tambah spasi kecil di akhir (seukuran font 4px)
-    output.push('\n');
-
     return output.join('\n');
 }
 
@@ -173,49 +170,36 @@ function updatePrinterSize() {
 
 function cetakPesanan() {
     const size = printerSize.value;
-    
-    // Set page size untuk printer roll
-    const style = document.createElement('style');
-    
-    if (size === '58') {
-        style.textContent = `
-            @page {
-                size: 58mm auto;
-                margin: 0;
-            }
-            @media print {
-                body { width: 58mm; }
-            }
-        `;
-    } else if (size === '78') {
-        style.textContent = `
-            @page {
-                size: 78mm auto;
-                margin: 0;
-            }
-            @media print {
-                body { width: 78mm; }
-            }
-        `;
-    } else {
-        style.textContent = `
-            @page {
-                size: 80mm auto;
-                margin: 0;
-            }
-            @media print {
-                body { width: 80mm; }
-            }
-        `;
+    if (!['58', '78', '80'].includes(size)) {
+        tampilkanError('Pilih ukuran printer yang tersedia.');
+        return;
     }
-    
-    document.head.appendChild(style);
+
+    const printStylesheet = document.querySelector('link[href="style.css"]').sheet;
+    const measurementStyle = document.createElement('style');
+    let height;
+
+    try {
+        // Ukur dengan aturan cetak yang sama, sebelum dialog cetak dibuka.
+        measurementStyle.textContent = Array.from(printStylesheet.cssRules)
+            .filter(rule => rule instanceof CSSMediaRule && rule.conditionText === 'print')
+            .map(rule => Array.from(rule.cssRules, printRule => printRule.cssText).join('\n'))
+            .join('\n') + `\nbody { width: ${size}mm !important; }`;
+        document.head.appendChild(measurementStyle);
+        height = Math.ceil((document.querySelector('.container').getBoundingClientRect().height + 4) * 25.4 / 96);
+    } catch (error) {
+        tampilkanError('Gagal menghitung panjang kertas: ' + error.message);
+        return;
+    } finally {
+        measurementStyle.remove();
+    }
+
+    const pageStyle = document.createElement('style');
+    pageStyle.textContent = `@page { size: ${size}mm ${height}mm; margin: 0; }
+        @media print { body { width: ${size}mm; } }`;
+    document.head.appendChild(pageStyle);
+    window.addEventListener('afterprint', () => pageStyle.remove(), { once: true });
     window.print();
-    
-    // Remove style setelah print
-    setTimeout(() => {
-        document.head.removeChild(style);
-    }, 100);
 }
 
 // Initialize - focus input saat page load dan restore printer size dari localStorage

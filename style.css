@@ -75,6 +75,10 @@ header {
     box-shadow: var(--shadow-lg);
 }
 
+.btn-install[hidden] {
+    display: none;
+}
+
 .btn-install:hover {
     background-color: #1e293b;
     transform: translateY(-2px);
@@ -419,7 +423,8 @@ textarea:focus {
         max-width: 100%;
     }
 
-    .button-group {
+    .button-group,
+    .btn-install {
         display: none;
     }
 
@@ -427,9 +432,6 @@ textarea:focus {
         page-break-after: avoid;
     }
 
-    .pesanan-box {
-        page-break-inside: avoid;
-    }
 }
 
 /* Print size configurations */

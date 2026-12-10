@@ -1,4 +1,4 @@
-const CACHE_NAME = 'perapihan-pesanan-v1';
+const CACHE_NAME = 'perapihan-pesanan-v2';
 const APP_SHELL = [
   './',
   './index.html',

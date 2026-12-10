@@ -72,9 +72,9 @@ PRINTER SELECTOR HTML:
 
 
 PRINTER SIZE CSS (@media print):
-   58mm: font-size 10px, width 58mm, page size 58mm x auto
-   78mm: font-size 11px, width 78mm, page size 78mm x auto
-   80mm: font-size 12px, width 80mm, page size 80mm x auto
+   58mm: font-size 12px, width 58mm
+   78mm: font-size 12px, width 78mm
+   80mm: font-size 12px, width 80mm
 
 
 JAVASCRIPT FUNCTIONS:
@@ -84,12 +84,10 @@ JAVASCRIPT FUNCTIONS:
 
 PRINT PAGE SIZE CONFIGURATION:
    
-   @page {
-       size: 58mm auto;    atau 78mm auto;    atau 80mm auto;
-       margin: 0;
-   }
-   
-   Automatic page size setting untuk printer roll!
+   Lebar mengikuti pilihan printer, dan tinggi dihitung dari isi pesanan.
+   Di dialog cetak, pilih skala 100%, tanpa margin dan tanpa header/footer.
+   Jika kertas masih terlalu panjang, periksa ukuran kertas atau mode roll
+   di driver printer; dukungan tinggi khusus bergantung pada browser dan driver.
 
 
 KOMPATIBILITAS PRINTER:

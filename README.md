@@ -23,6 +23,12 @@ Aplikasi web sederhana untuk merapihkan format pesanan online. Paste pesanan men
 6. Lihat hasilnya di sebelah kanan (preview otomatis update)
 7. Klik **"🖨️ Cetak"** untuk print ke thermal printer Anda
 
+Panjang halaman dihitung berdasarkan isi pesanan saat tombol **Cetak** ditekan.
+Di dialog cetak, pilih printer thermal, skala 100%, tanpa margin dan tanpa
+header/footer. Jika kertas masih terlalu panjang, periksa pengaturan ukuran
+kertas atau mode roll di driver printer: tidak semua browser dan driver
+mendukung tinggi halaman khusus.
+
 ## 🖨️ Printer Support
 
 - **58mm Thermal Printer** - Ukuran kecil, hemat kertas
@@ -102,7 +108,7 @@ git push -u origin main
 ## 📝 Lisensi
 
 Bebas digunakan untuk siapa saja
-Aplikasi juga tersedia melalui GitHub Pages.
+
 ---
 
 Made with ❤️ untuk Toko Tiga Sekawan
