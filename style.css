@@ -65,6 +65,21 @@ header {
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
 }
 
+.btn-install {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    background-color: #0f172a;
+    color: white;
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-install:hover {
+    background-color: #1e293b;
+    transform: translateY(-2px);
+}
+
 .header-text {
     display: flex;
     flex-direction: column;

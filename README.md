@@ -11,15 +11,17 @@ Aplikasi web sederhana untuk merapihkan format pesanan online. Paste pesanan men
 - ✅ **Print to Thermal Printer** - Cetak langsung ke thermal printer roll
 - ✅ **Responsive** - Bisa diakses dari desktop dan mobile
 - ✅ **Dark Mode Ready** - Interface modern dan nyaman dipandang
+- ✅ **PWA** - Bisa dipasang dan digunakan offline
 
 ## 🚀 Cara Pakai
 
-1. Buka `index.html` di browser
-2. Paste pesanan Anda di area input
-3. Klik tombol **"Proses Pesanan"** (atau tekan `Ctrl+Enter`)
-4. **Pilih ukuran printer** di dropdown "Ukuran Printer" (58mm / 78mm / 80mm)
-5. Lihat hasilnya di sebelah kanan (preview otomatis update)
-6. Klik **"🖨️ Cetak"** untuk print ke thermal printer Anda
+1. Jalankan `npm start`, lalu buka `http://localhost:8080`
+2. Pada Chrome/Edge, pilih tombol **"Pasang Aplikasi"** atau menu browser **Install app**
+3. Paste pesanan Anda di area input
+4. Klik tombol **"Proses Pesanan"** (atau tekan `Ctrl+Enter`)
+5. **Pilih ukuran printer** di dropdown "Ukuran Printer" (58mm / 78mm / 80mm)
+6. Lihat hasilnya di sebelah kanan (preview otomatis update)
+7. Klik **"🖨️ Cetak"** untuk print ke thermal printer Anda
 
 ## 🖨️ Printer Support
 
@@ -63,6 +65,11 @@ terimakasih
 ├── index.html       # Halaman utama
 ├── style.css        # Styling
 ├── script.js        # Logic JavaScript
+├── manifest.webmanifest # Konfigurasi PWA
+├── service-worker.js    # Cache dan dukungan offline
+├── icon-192.png     # Ikon PWA 192px
+├── icon-512.png     # Ikon PWA 512px
+├── server.js        # Server lokal PWA
 ├── README.md        # Dokumentasi (file ini)
 └── .gitignore       # Git ignore rules
 ```

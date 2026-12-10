@@ -227,4 +227,43 @@ window.addEventListener('load', () => {
     if (savedPrinterSize) {
         printerSize.value = savedPrinterSize;
     }
+    updatePrinterSize();
 });
+
+// PWA install prompt
+let deferredPwaPrompt;
+const btnInstallPwa = document.getElementById('btnInstallPwa');
+
+window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredPwaPrompt = event;
+    if (btnInstallPwa) {
+        btnInstallPwa.hidden = false;
+    }
+});
+
+if (btnInstallPwa) {
+    btnInstallPwa.addEventListener('click', async () => {
+        if (!deferredPwaPrompt) {
+            return;
+        }
+
+        deferredPwaPrompt.prompt();
+        await deferredPwaPrompt.userChoice;
+        deferredPwaPrompt = null;
+        btnInstallPwa.hidden = true;
+    });
+}
+
+window.addEventListener('appinstalled', () => {
+    deferredPwaPrompt = null;
+    if (btnInstallPwa) {
+        btnInstallPwa.hidden = true;
+    }
+});
+
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js');
+    });
+}
