@@ -102,7 +102,7 @@ git push -u origin main
 ## 📝 Lisensi
 
 Bebas digunakan untuk siapa saja
-
+Aplikasi juga tersedia melalui GitHub Pages.
 ---
 
 Made with ❤️ untuk Toko Tiga Sekawan
