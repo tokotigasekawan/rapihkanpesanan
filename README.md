@@ -28,6 +28,27 @@ printer. Di dialog cetak, pilih printer thermal, skala 100%, tanpa margin dan
 tanpa header/footer. Jika kertas masih terlalu panjang, periksa ukuran kertas
 atau mode roll di driver printer. Ukuran kertas khusus bergantung pada driver.
 
+### Cetak langsung RP58 di Windows
+
+Cetak langsung mengirim teks ESC/POS ke antrean Windows `RP58 Printer`, tanpa
+ukuran halaman tetap. Printer harus mendukung ESC/POS; cara ini perlu diuji pada
+printer fisik dan mungkin tetap membutuhkan sedikit kertas untuk mencapai posisi
+sobek. Fitur ini tidak menampilkan dialog atau pratinjau cetak browser.
+
+1. Pastikan printer Windows bernama `RP58 Printer` terhubung di komputer yang
+   sama dengan browser, lalu buka `MULAI-CETAK-RP58.cmd` dari folder aplikasi.
+   Windows harus menyediakan .NET Framework 4 dengan compiler C#.
+2. Biarkan jendela pembantu terbuka dan jangan bagikan kode yang ditampilkan.
+3. Buka situs GitHub Pages aplikasi ini, proses pesanan, pilih ukuran 58 mm,
+   lalu klik **Cetak langsung RP58**.
+4. Masukkan kode dari jendela pembantu ketika diminta. Jika browser meminta
+   izin akses ke jaringan/perangkat lokal, izinkan untuk aplikasi ini.
+5. Tutup jendela pembantu saat selesai. Kode berubah setiap kali dibuka kembali.
+
+Cetak langsung tidak mendukung semua karakter Unicode; jika ada karakter yang
+tidak didukung, aplikasi akan menampilkan kesalahan tanpa mengirim pesanan.
+Tombol **Cetak** biasa tetap tersedia untuk browser dan printer lainnya.
+
 ## 🖨️ Printer Support
 
 - **58mm Thermal Printer** - Ukuran kecil, hemat kertas

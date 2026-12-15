@@ -3,6 +3,7 @@ const inputPesanan = document.getElementById('inputPesanan');
 const btnProses = document.getElementById('btnProses');
 const btnClear = document.getElementById('btnClear');
 const btnCetak = document.getElementById('btnCetak');
+const btnCetakLangsung = document.getElementById('btnCetakLangsung');
 const btnKembali = document.getElementById('btnKembali');
 const printerSize = document.getElementById('printerSize');
 const inputSection = document.querySelector('.input-section');
@@ -13,6 +14,7 @@ const hasilPesanan = document.getElementById('hasilPesanan');
 btnProses.addEventListener('click', prosesPesanan);
 btnClear.addEventListener('click', bersihkanForm);
 btnCetak.addEventListener('click', cetakPesanan);
+btnCetakLangsung.addEventListener('click', cetakLangsung);
 btnKembali.addEventListener('click', kembaliEdit);
 printerSize.addEventListener('change', updatePrinterSize);
 
@@ -181,6 +183,52 @@ function cetakPesanan() {
     document.head.appendChild(pageStyle);
     window.addEventListener('afterprint', () => pageStyle.remove(), { once: true });
     window.print();
+}
+
+let kodeCetakLangsung = '';
+
+async function cetakLangsung() {
+    if (printerSize.value !== '58') {
+        tampilkanError('Cetak langsung RP58 hanya untuk ukuran 58 mm.');
+        return;
+    }
+
+    if (!kodeCetakLangsung) {
+        const kode = prompt('Masukkan kode dari jendela Pembantu Cetak RP58:');
+        if (kode === null) {
+            return;
+        }
+        kodeCetakLangsung = kode.trim();
+        if (!kodeCetakLangsung) {
+            tampilkanError('Kode cetak tidak boleh kosong.');
+            return;
+        }
+    }
+
+    btnCetakLangsung.disabled = true;
+    try {
+        const response = await fetch('http://127.0.0.1:17458/print', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Print-Token': kodeCetakLangsung
+            },
+            body: JSON.stringify({ text: hasilPesanan.textContent })
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            if (response.status === 401) {
+                kodeCetakLangsung = '';
+            }
+            throw new Error(result.error || 'Pembantu cetak menolak permintaan.');
+        }
+        alert('Pesanan dikirim ke antrean RP58. Periksa hasil pada printer.');
+    } catch (error) {
+        tampilkanError('Cetak langsung gagal: ' + error.message +
+            '\nPastikan Pembantu Cetak RP58 berjalan di komputer ini.');
+    } finally {
+        btnCetakLangsung.disabled = false;
+    }
 }
 
 // Initialize - focus input saat page load dan restore printer size dari localStorage
